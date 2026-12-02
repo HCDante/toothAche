@@ -1,0 +1,52 @@
+1. Request de entrada a WhatsApp (Kafka)
+Tópico: 
+{
+  "customer": {
+    "customerId": "123456789",
+    "timestamp": "20261202163000",
+    "whatsapp": {
+      "userName": null,
+      "phoneNumber": "5500000000",
+      "locationAreaCode": "52"
+    }
+  },
+  "supplier": {
+    "supplierName": "INFOBIP",
+    "supplierId": "1",
+    "templateId": "MX010000A",
+    "templateSupplierId": "010000"
+  },
+  "notification": {
+    "channelType": "11",
+    "applicationId": "12345678901234567890123456789012",
+    "trackingReferenceNumber": "test-reference-1",
+    "textMessage": "Test notification"
+  }
+}
+
+2. Request REST hacia Infobip
+POST /api/v1/notifications/infobip/whatsapp/text
+
+{
+  "from": "test-sender",
+  "to": "525500000000",
+  "messageId": "test-reference-1",
+  "content": {
+    "text": "Test notification"
+  }
+}
+
+3. Response REST de Infobip
+
+{
+  "to": "525500000000",
+  "messageCount": "1",
+  "messageId": "test-reference-1",
+  "status": {
+    "groupId": 1,
+    "groupName": "PENDING",
+    "id": 7,
+    "name": "PENDING_ENROUTE",
+    "description": "Accepted"
+  }
+}
